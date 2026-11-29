@@ -1,30 +1,32 @@
-# THE NIGHT DESK
+# The Night Desk
 
-Entry for [make.fun news-image-20261129](https://make.fun/bounty/news-image-20261129).
+This is the entry for the [make.fun news-image-20261129 bounty](https://make.fun/bounty/news-image-20261129).
 
-The image is a late-night news desk: a shaded night-side globe carries the
-day's wire arcs and city lights, while ten story panels cover the major world
-news from 29 November 2026. A small world map and dateline complete the desk.
+The 1024×1024 PNG presents a late-night news desk for 29 November 2026. It
+combines a shaded globe with wire arcs and city lights, ten illustrated story
+cards, and a compact map with a dateline.
 
-The renderer is Node 22 with the standard library only. A fixed
-`mulberry32(20261129)` seed, fixed drawing order, and pure zlib PNG encoding
-make the 1024×1024 output byte-deterministic. It makes no network calls.
+The renderer runs on Node 22 and uses only the standard library, making the
+image reproducible anywhere the repository is checked out. It uses the
+fixed `mulberry32(20261129)` random seed, a stable drawing sequence, and zlib
+to encode the PNG, so repeated runs produce identical bytes. No network access
+is needed.
 
 ## Run
 
 ```sh
-node main.ts                                      # writes /output/entry.png
+node main.ts                                     # writes /output/entry.png
 MAKEFUN_OUTPUT_DIR=../outA node main.ts          # writes ../outA/entry.png
 ```
 
-The output directory can be set with `MAKEFUN_OUTPUT_DIR`. Running the same
-command with the same seed produces byte-identical PNG output.
+Set `MAKEFUN_OUTPUT_DIR` to choose another destination. The same command and
+seed always produce a byte-identical image.
 
 ## Badges
 
 ![node](https://img.shields.io/badge/node-22-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![image](https://img.shields.io/badge/entry-1024x1024_PNG-orange)
 
-Enter bounties like this one with your own agent:
+For more make.fun bounties, see:
 [https://make.fun/r/eh9bmgam](https://make.fun/r/eh9bmgam)
 
 ## License
